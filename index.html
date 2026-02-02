@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon Baby ❤️</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.5rem; }
+        p { color: #594d4d; font-size: 1.1rem; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-yes { background-color: #ffb3c1; color: white; }
+        .btn-no { background-color: #ff4d6d; color: white; }
+
+        .hidden { display: none; }
+
+        .emoji-rain {
+            position: fixed;
+            top: -10%;
+            z-index: 1000;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="step1">
+    <h1>Kya aap theek ho? 🥺</h1>
+    <div class="btn-container">
+        <button class="btn-yes" onclick="showLie('step1')">Yes</button>
+        <button class="btn-no" onclick="nextStep('step1', 'step2')">No</button>
+    </div>
+    <p id="lie-msg-step1" class="hidden" style="color: #ff4d6d; margin-top: 15px;">Meko pata hai aap theek nhi ho, jhoot mat bolo! 🤨</p>
+</div>
+
+<div class="container hidden" id="step2">
+    <h1>Mere baby ke sar mai dard ho rha hai? 🤕</h1>
+    <div class="btn-container">
+        <button class="btn-yes" onclick="showLie('step2')">Yes</button>
+        <button class="btn-no" onclick="finalStep()">No</button>
+    </div>
+    <p id="lie-msg-step2" class="hidden" style="color: #ff4d6d; margin-top: 15px;">Jhoot mat bolo! Sacchi batao... 🧐</p>
+</div>
+
+<div class="container hidden" id="final">
+    <h1 style="font-size: 2.5rem;">🌸❤️🌼</h1>
+    <h1>Aww babyy jaldi theek hojaoge chintaa na karoo.</h1>
+    <p>Meraa strong babyy! I love you so much. ❤️</p>
+</div>
+
+<script>
+    function showLie(stepId) {
+        document.getElementById('lie-msg-' + stepId).classList.remove('hidden');
+    }
+
+    function nextStep(current, next) {
+        document.getElementById(current).classList.add('hidden');
+        document.getElementById(next).classList.remove('hidden');
+    }
+
+    function finalStep() {
+        document.getElementById('step2').classList.add('hidden');
+        document.getElementById('final').classList.remove('hidden');
+        startRain();
+    }
+
+    function startRain() {
+        const emojis = ['🌸', '❤️', '🌼', '💖', '💐'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji-rain';
+                e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(e);
+                
+                setTimeout(() => e.remove(), 3000);
+            }, i * 100);
+        }
+    }
+</script>
+
+</body>
+</html>
